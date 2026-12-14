@@ -1,3 +1,36 @@
+# Changelog
+
+## 15.9.0
+
+### Dependency upgrades
+
+| Dependency | From | To |
+|---|---:|---:|
+| SBT | 1.10.10 | 1.13.2 |
+| Scala 2.13 | 2.13.16 | 2.13.18 |
+| Scala 3 | 3.3.6 | 3.3.9 |
+| mdc | 0.4.0 | 0.5.0 |
+| config | 1.4.3 | 1.4.10 |
+| core | 1.7.16 | 1.8.2 |
+| izumi-reflect | 2.3.8 | 3.0.11 |
+| play-json | 3.0.5 | 3.0.6 |
+| slf4j-api | 2.0.9 | 2.0.20 |
+| play-ahc-ws | 3.0.9 | 3.0.12 |
+| | **Test-only dependencies**
+| scalatest | 3.2.17 | 3.2.20 |
+| scalacheck-1-17 | 3.2.17.0 | scalacheck-1-18 3.2.19.0 |
+| mockito-4-11 | 3.2.17.0 | mockito 5-23 3.2.20.0 |
+|
+| play-test | 3.0.9 | 3.0.12 |
+| logback-classic | 1.4.11 | 1.6.8 |
+| wiremock | 3.0.0-beta-7 | wiremock-standalone 4.0.0-beta.44 |
+| slf4j-simple | 2.0.7 | 2.0.20 |
+
+### Possible compatibility issues
+
+- **wiremock**: switched from `wiremock` to `wiremock-standalone`. The standalone artifact bundles its dependencies, reducing the risk of dependency conflicts with the application's classpath, particularly Jackson version conflicts.
+- **Scala 2.13.18**: Services and libraries on Scala 2.13 need `scalaVersion` 2.13.18 or later.
+
 ### Version 15.8.0
 
 - HttpClientV2 now suppresses HTML in error response body
